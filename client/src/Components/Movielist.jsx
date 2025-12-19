@@ -1,6 +1,7 @@
 import React from "react";
 import MovieCard from "./Moviecard";
-import "../styles/MovieList.css";
+import "../styles/Movielist.css";
+
 
 function MovieList({ movies, onAddToWatchlist, onRemoveFromWatchlist, watchlist, currentView }) {
   console.log('MovieList received movies:', movies);
