@@ -1,0 +1,97 @@
+.mood-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.mood-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 30px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 4px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 250px;
+  min-height: 250px;
+}
+
+.mood-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.mood-button:hover::before {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.mood-button:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.mood-name {
+  font-size: 2rem;
+  font-weight: bold;
+  text-transform: capitalize;
+  color: #ffffff;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 2;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.mood-button:hover .mood-name {
+  transform: scale(1.1);
+  text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.9);
+}
+
+@media (max-width: 768px) {
+  .mood-selector {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .mood-button {
+    padding: 30px 20px;
+    height: 200px;
+    min-height: 200px;
+  }
+  
+  .mood-name {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .mood-selector {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .mood-button {
+    height: 180px;
+    min-height: 180px;
+  }
+  
+  .mood-name {
+    font-size: 1.3rem;
+  }
+}
